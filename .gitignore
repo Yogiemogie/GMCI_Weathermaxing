@@ -1,0 +1,15 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Falls doch mal Node/npm genutzt wird
+node_modules/
+
+# Logs und Temporäres
+*.log
+*.tmp

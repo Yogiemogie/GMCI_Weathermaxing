@@ -3,12 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weathermaxing | Hauptseite </title>
-     <link rel="stylesheet" href="style.css">
+    <title>Weathermaxing | Hauptseite</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="hauptseite">
 
-    <h1>Weathermaxing</h1>
+    <!-- Kopfzeile: links Logo, rechts Ort -->
+    <header class="kopfzeile">
+        <span class="logo">Weathermaxing</span>
+        <div class="ort">
+            <span id="ort-name">(ausgewählte Stadt)</span>
+            <a href="index.html" class="ort-aendern">Stadt ändern</a>
+        </div>
+    </header>
 
+    <!-- Banner über die ganze Breite -->
+    <div class="warnung" id="warnung">
+        Warnung für Wetterfühlige 
+    </div>
+
+    <!-- Drei Spalten -->
+    <main class="modi">
+
+        <section class="modus modus-sun">
+            <a href="sunmaxing.html" class="mein-button">Sunmaxxing starten</a>
+            <div class="icon">☀️</div>
+            <p class="werte" id="sun-werte">UV und aktuelle Temperatur</p>
+        </section>
+
+        <section class="modus modus-rain">
+            <a href="rainmaxing.html" class="mein-button">Rainmaxxing starten</a>
+            <div class="icon">🌧️</div>
+            <p class="werte" id="rain-werte">Wann Regen, stärkster Wind mit Richtung</p>
+        </section>
+
+        <section class="modus modus-air">
+            <a href="airmaxing.html" class="mein-button">Airmaxxing starten</a>
+            <div class="icon">🍃</div>
+            <p class="werte" id="air-werte">Luftqualität, max. Pollen</p>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/hauptseite.js"></script>
 </body>
 </html>

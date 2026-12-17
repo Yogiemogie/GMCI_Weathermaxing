@@ -3,12 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weathermaxing | Sunmaxing </title>
-     <link rel="stylesheet" href="style.css">
+    <title>Weathermaxing | Sunmaxing</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Weathermaxing</h1>
+    <!-- Kopfzeile: links Home, Mitte Seitenanzeige, rechts Ort -->
+    <header class="kopfzeile">
+        <a href="hauptseite.html" class="home-button">⌂ Home</a>
 
+        <nav class="seitenanzeige">
+            <a href="sunmaxing.html" class="aktiv">Sun</a>
+            <span>·</span>
+            <a href="rainmaxing.html" >Rain</a>
+            <span>·</span>
+            <a href="airmaxing.html">Air</a>
+        </nav>
+
+        <div class="ort">
+            <span id="ort-name">(ausgewählte Stadt)</span>
+            <a href="index.html" class="ort-aendern">Stadt ändern</a>
+        </div>
+        
+    </header>
+
+    <!-- Oben: links Eingaben, rechts Bild -->
+    <main class="sun-inhalt">
+
+        <section class="sun-eingaben">
+
+            <h2>Hauttyp</h2>
+            <div class="sun-auswahl">
+                <input type="radio" name="hauttyp" id="haut-1" value="200">
+                <label for="haut-1"><span class="sun-hautfarbe haut-1"></span>I</label>
+
+                <input type="radio" name="hauttyp" id="haut-2" value="250">
+                <label for="haut-2"><span class="sun-hautfarbe haut-2"></span>II</label>
+
+                <input type="radio" name="hauttyp" id="haut-3" value="350">
+                <label for="haut-3"><span class="sun-hautfarbe haut-3"></span>III</label>
+
+                <input type="radio" name="hauttyp" id="haut-4" value="450">
+                <label for="haut-4"><span class="sun-hautfarbe haut-4"></span>IV</label>
+
+                <input type="radio" name="hauttyp" id="haut-5" value="600">
+                <label for="haut-5"><span class="sun-hautfarbe haut-5"></span>V</label>
+
+                <input type="radio" name="hauttyp" id="haut-6" value="1000">
+                <label for="haut-6"><span class="sun-hautfarbe haut-6"></span>VI</label>
+            </div>
+
+            <h2>Outfit</h2>
+            <div class="sun-auswahl">
+                <input type="radio" name="outfit" id="outfit-jacke" value="0.05">
+                <label for="outfit-jacke"><span class="sun-outfit-icon">🧥</span>Winterjacke</label>
+
+                <input type="radio" name="outfit" id="outfit-langarm" value="0.08">
+                <label for="outfit-langarm"><span class="sun-outfit-icon">🥼</span>Langarm</label>
+
+                <input type="radio" name="outfit" id="outfit-tshirt" value="0.2">
+                <label for="outfit-tshirt"><span class="sun-outfit-icon">👕</span>T-Shirt</label>
+
+                <input type="radio" name="outfit" id="outfit-shorts" value="0.4">
+                <label for="outfit-shorts"><span class="sun-outfit-icon">🩳</span>Shorts</label>
+            </div>
+
+            <h2>Zeitraum</h2>
+            <div class="sun-zeit-slider">
+                <div class="sun-zeit-spur"></div>
+                <input type="range" id="zeit-start" min="0" max="1440" step="15" value="720" aria-label="Startzeit">
+                <input type="range" id="zeit-ende"  min="0" max="1440" step="15" value="780" aria-label="Endzeit">
+            </div>
+            <div class="sun-zeit-skala">
+                <span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span>
+            </div>
+            <p class="sun-zeit-anzeige" id="zeit-anzeige">12:00 – 13:00 Uhr</p>
+
+            <button class="mein-button sun-berechnen" id="berechnen">Gains berechnen</button>
+        </section>
+
+        <!-- Rechts oben: Bild, das später mit dem Outfit wechselt -->
+        <aside class="sun-bild">
+            <div class="sun-bild-platzhalter">
+                Bild: Figur <br>(wechselt später wenn Input getan oder nicht, TO BE IMPLEMENTED)
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Unten: Empfehlungen, ploppen später nach der Berechnung auf -->
+    <section class="sun-empfehlungen" id="empfehlungen">
+        <article class="sun-empfehlung">
+            <h3> Hitze und Sonnenstich</h3>
+            <p>Gefühlte Temperatur, Hitze-Ampel, Sonnenstich-Risiko (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="sun-empfehlung">
+            <h3>Vitamin-D-Gains</h3>
+            <p>Gains-Meter mit Tagesziel und Sonnenbrand-Grenze (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="sun-empfehlung">
+            <h3> Wann rausgehen?</h3>
+            <p>Empfohlenes Zeitfenster (TO BE IMPLEMENTED)</p>
+        </article>
+    </section>
+
+    <footer class="sun-disclaimer">
+        Alle Werte sind grobe Schätzungen und keine medizinische Beratung.
+    </footer>
+
+    <script type="module" src="js/sunmaxing.js"></script>
 </body>
 </html>

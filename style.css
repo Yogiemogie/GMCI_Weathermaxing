@@ -1,23 +1,341 @@
+/* ---------- Index ---------- */
 body {
-            font-family: Arial, sans-serif;
-            margin: 50px;
-            background-color: #f4f4f9;
-        }
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f9;
+}
 
-        /* Styling für den Button */
-        .mein-button {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #007BFF;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-        }
+/* Styling für den Button */
+.mein-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
 
-        /* Effekt, wenn man mit der Maus darüberfährt */
-        .mein-button:hover {
-            background-color: #0056b3;
-        }
+
+.mein-button:hover {
+    background-color: #0056b3;
+}
+
+/* ---------- Hauptseite ---------- */
+
+/* Seite füllt den ganzen Bildschirm, Bereiche untereinander */
+.hauptseite {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* Kopfzeile (alle Seiten): links Logo/Home, Mitte Seitenanzeige, rechts Ort */
+.kopfzeile {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 3px solid #ccc;
+}
+
+.kopfzeile .ort {
+    grid-column: 3;
+    justify-self: end;
+}
+
+.home-button {
+    justify-self: start;
+    padding: 6px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-button:hover {
+    background-color: #e8e8ef;
+}
+
+/* Sun · Rain · Air, aktuelle Seite fett */
+.seitenanzeige {
+    display: flex;
+    gap: 10px;
+    font-size: 18px;
+    color: #999;
+}
+
+.seitenanzeige a {
+    color: #666;
+    text-decoration: none;
+}
+
+.seitenanzeige a.aktiv {
+    color: #000;
+    font-weight: bold;
+}
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.ort {
+    font-size: 14px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Warnungs-Banner: mittig über die ganze Breite */
+.warnung {
+    margin: 0 24px 16px;
+    padding: 12px;
+    text-align: center;
+    background-color: #fff3cd;
+    border-radius: 6px;
+}
+
+/* Drei gleich breite Spalten */
+.modi {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Inhalt jeder Spalte mittig untereinander: Button, Icon, Werte */
+.modus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;  
+    padding-top: 45vh;             
+    gap: 16px;
+    padding-left: 24px;
+    padding-right: 24px;
+    background-size: cover;
+    background-position: center;
+}
+
+.icon {
+    font-size: 48px;
+}
+
+.werte {
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+    font-size: 24px;
+}
+
+.modus-rain { background-image: url("img/regen.png"); 
+
+}
+.modus-sun  { background-image: url("img/Sonne.png"); }
+
+.modus-air  { background-image: url("img/luft.png"); }
+
+
+/* ---------- sunmaxing ---------- */
+/* Oben: links Eingaben (2/3), rechts Bild (1/3) */
+.sun-inhalt {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    padding: 16px 24px;
+}
+
+.sun-eingaben h2 {
+    font-size: 16px;
+    margin: 20px 0 8px;
+}
+
+/* Auswahl-Buttons (Hauttyp, Outfit) */
+.sun-auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Den runden Radio-Punkt verstecken, das Label ist der Button */
+.sun-auswahl input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.sun-auswahl label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 56px;
+    padding: 8px 12px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sun-auswahl label:hover {
+    border-color: #999;
+}
+
+/* Ausgewählt: blauer Rand, ganz ohne JavaScript */
+.sun-auswahl input:checked + label {
+    border-color: #007BFF;
+    background: #e7f1ff;
+    font-weight: bold;
+}
+
+.sun-hautfarbe {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.haut-1 { background: #f6dccb; }
+.haut-2 { background: #eac4a6; }
+.haut-3 { background: #d6a57c; }
+.haut-4 { background: #b07a4f; }
+.haut-5 { background: #7d5236; }
+.haut-6 { background: #4a2f20; }
+
+.sun-outfit-icon {
+    font-size: 28px;
+}
+
+/* Zeitleiste: zwei Slider übereinander */
+.sun-zeit-slider {
+    position: relative;
+    height: 28px;
+}
+
+.sun-zeit-spur {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+}
+
+.sun-zeit-slider input[type="range"] {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    background: none;
+    pointer-events: none;      /* nur die Griffe sind klickbar */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.sun-zeit-slider input[type="range"]::-webkit-slider-runnable-track {
+    height: 28px;
+    background: none;
+}
+
+.sun-zeit-slider input[type="range"]::-moz-range-track {
+    background: none;
+}
+
+.sun-zeit-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    pointer-events: auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: #007BFF;
+    border: 2px solid white;
+    cursor: grab;
+}
+
+.sun-zeit-slider input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007BFF;
+    border: 2px solid white;
+    cursor: grab;
+}
+
+.sun-zeit-skala {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #666;
+}
+
+.sun-zeit-anzeige {
+    margin: 8px 0 16px;
+    font-weight: bold;
+}
+
+/* Rechts oben: Bild */
+.sun-bild-platzhalter {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    color: #777;
+    background: white;
+    border: 2px dashed #bbb;
+    border-radius: 12px;
+}
+
+/* Unten: drei Empfehlungs-Karten nebeneinander */
+.sun-empfehlungen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 8px 24px 16px;
+}
+
+.sun-empfehlung {
+    padding: 16px;
+    background: white;
+    border: 1px solid #e2e2ea;
+    border-radius: 12px;
+}
+
+.sun-empfehlung h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.sun-empfehlung p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Später per JS: Klasse "versteckt" entfernen, dann ploppen die Karten auf */
+.sun-empfehlungen.versteckt {
+    display: none;
+}
+
+/* Rechts unten: Disclaimer */
+.sun-disclaimer {
+    padding: 20px 24px 16px;
+    text-align: right;
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* ---------- Rainmaxing ---------- */
+
+/* ---------- airmaxing ---------- */

@@ -462,7 +462,6 @@ body {
 
 
 /* ---------- Rainmaxing ---------- */
-
 /* Oben: links Eingaben (2/3), rechts Bild (1/3) */
 .rain-inhalt {
     display: grid;
@@ -628,3 +627,56 @@ body {
 }
 
 /* ---------- airmaxing ---------- */
+ 
+.air-auswahl label:hover {
+    border-color: #999;
+}
+ 
+/* Ausgewählt: grüner Rand, ganz ohne JavaScript */
+.air-inhalt,
+.air-empfehlungen {
+    --air-akzent: #2e9e6b;
+    --air-akzent-dunkel: #237a52;
+    --air-akzent-hell: #e6f6ee;
+}
+ 
+/* Oben: links Eingaben (2/3), rechts Bild (1/3) */
+.air-inhalt {
+    display: flex;
+    flex-direction: column;   /* alles untereinander */
+    align-items: center;      /* alles mittig */
+    text-align: center;       /* Überschriften und Text mittig */
+    padding: 16px 24px;
+}
+ 
+.air-eingaben h2 {
+    font-size: 16px;
+    margin: 20px 0 8px;
+}
+ 
+.air-hinweis {
+    margin: -4px 0 8px;
+    font-size: 13px;
+    color: #666;
+}
+ 
+/* Auswahl-Buttons (Allergene, Aktivität, Zeitraum) */
+.air-auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+ 
+/* Radio-Punkt und Checkbox verstecken, das Label ist der Button */
+.air-auswahl input[type="radio"],
+.air-auswahl input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+}
+ 
+.air-auswahl label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 

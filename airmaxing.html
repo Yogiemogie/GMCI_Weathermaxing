@@ -32,7 +32,6 @@
         <section class="air-eingaben">
 
             <h2>Allergene</h2>
-            <p class="air-hinweis">Mehrfachauswahl möglich, nichts wählen = alle anzeigen</p>
             <div class="air-auswahl">
                 <input type="checkbox" name="pollen" id="pollen-erle" value="alder_pollen">
                 <label for="pollen-erle"><span class="air-icon">🌰</span>Erle</label>
@@ -49,23 +48,21 @@
                 <input type="checkbox" name="pollen" id="pollen-ambrosia" value="ragweed_pollen">
                 <label for="pollen-ambrosia"><span class="air-icon">🌼</span>Ambrosia</label>
 
-                <input type="checkbox" name="pollen" id="pollen-olive" value="olive_pollen">
-                <label for="pollen-olive"><span class="air-icon">🫒</span>Olive</label>
             </div>
 
             <h2>Aktivität</h2>
             <div class="air-auswahl">
                 <input type="radio" name="aktivitaet" id="akt-spazieren" value="spazieren">
-                <label for="akt-spazieren"><span class="air-icon">🚶</span>Spazieren</label>
+                <label for="akt-spazieren">Spazieren</label>
 
                 <input type="radio" name="aktivitaet" id="akt-joggen" value="joggen">
-                <label for="akt-joggen"><span class="air-icon">🏃</span>Joggen</label>
+                <label for="akt-joggen">Joggen</label>
 
                 <input type="radio" name="aktivitaet" id="akt-rad" value="radfahren">
-                <label for="akt-rad"><span class="air-icon">🚴</span>Radfahren</label>
+                <label for="akt-rad">Radfahren</label>
 
                 <input type="radio" name="aktivitaet" id="akt-lueften" value="lueften">
-                <label for="akt-lueften"><span class="air-icon">🪟</span>Lüften</label>
+                <label for="akt-lueften">Lüften</label>
             </div>
 
             <h2>Zeitraum</h2>
@@ -80,13 +77,21 @@
                 <label for="tag-uebermorgen">Übermorgen</label>
             </div>
 
+            <h2>Uhrzeit</h2>
+        <div class="air-zeit-box">
+        <div class="sun-zeit-slider">
+            <div class="sun-zeit-spur"></div>
+            <input type="range" id="zeit-start" min="0" max="1440" step="15" value="360" aria-label="Startzeit">
+            <input type="range" id="zeit-ende"  min="0" max="1440" step="15" value="1080" aria-label="Endzeit">
+        </div>
+        <div class="sun-zeit-skala">
+            <span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span>
+        </div>
+            <p class="sun-zeit-anzeige" id="zeit-anzeige">(ausgewaehlter Zeitraum, to be implemented)</p>
+        </div>
+
             <button class="mein-button air-berechnen" id="berechnen">Luft checken</button>
         </section>
-
-        <!-- Rechts oben: Bild, kann später je nach Luftqualität wechseln -->
-        <aside class="air-bild">
-            <img src="img/luft.png" alt="Pusteblume vor blauem Himmel über einer Wiese">
-        </aside>
 
     </main>
 

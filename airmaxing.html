@@ -3,12 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weathermaxing | Airmaxing </title>
-     <link rel="stylesheet" href="style.css">
+    <title>Weathermaxing | Airmaxing</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Weathermaxing</h1>
+    <!-- Kopfzeile: links Home, Mitte Seitenanzeige, rechts Ort -->
+    <header class="kopfzeile">
+        <a href="hauptseite.html" class="home-button">⌂ Home</a>
 
+        <nav class="seitenanzeige">
+            <a href="sunmaxing.html">Sun</a>
+            <span>·</span>
+            <a href="rainmaxing.html">Rain</a>
+            <span>·</span>
+            <a href="airmaxing.html" class="aktiv">Air</a>
+        </nav>
+
+        <div class="ort">
+            <span id="ort-name">(ausgewählte Stadt)</span>
+            <a href="index.html" class="ort-aendern">Stadt ändern</a>
+        </div>
+    </header>
+
+    <!-- Oben: links Eingaben, rechts Bild -->
+    <main class="air-inhalt">
+
+        <section class="air-eingaben">
+
+            <h2>Allergene</h2>
+            <p class="air-hinweis">Mehrfachauswahl möglich, nichts wählen = alle anzeigen</p>
+            <div class="air-auswahl">
+                <input type="checkbox" name="pollen" id="pollen-erle" value="alder_pollen">
+                <label for="pollen-erle"><span class="air-icon">🌰</span>Erle</label>
+
+                <input type="checkbox" name="pollen" id="pollen-birke" value="birch_pollen">
+                <label for="pollen-birke"><span class="air-icon">🌳</span>Birke</label>
+
+                <input type="checkbox" name="pollen" id="pollen-graeser" value="grass_pollen">
+                <label for="pollen-graeser"><span class="air-icon">🌾</span>Gräser</label>
+
+                <input type="checkbox" name="pollen" id="pollen-beifuss" value="mugwort_pollen">
+                <label for="pollen-beifuss"><span class="air-icon">🌿</span>Beifuß</label>
+
+                <input type="checkbox" name="pollen" id="pollen-ambrosia" value="ragweed_pollen">
+                <label for="pollen-ambrosia"><span class="air-icon">🌼</span>Ambrosia</label>
+
+                <input type="checkbox" name="pollen" id="pollen-olive" value="olive_pollen">
+                <label for="pollen-olive"><span class="air-icon">🫒</span>Olive</label>
+            </div>
+
+            <h2>Aktivität</h2>
+            <div class="air-auswahl">
+                <input type="radio" name="aktivitaet" id="akt-spazieren" value="spazieren">
+                <label for="akt-spazieren"><span class="air-icon">🚶</span>Spazieren</label>
+
+                <input type="radio" name="aktivitaet" id="akt-joggen" value="joggen">
+                <label for="akt-joggen"><span class="air-icon">🏃</span>Joggen</label>
+
+                <input type="radio" name="aktivitaet" id="akt-rad" value="radfahren">
+                <label for="akt-rad"><span class="air-icon">🚴</span>Radfahren</label>
+
+                <input type="radio" name="aktivitaet" id="akt-lueften" value="lueften">
+                <label for="akt-lueften"><span class="air-icon">🪟</span>Lüften</label>
+            </div>
+
+            <h2>Zeitraum</h2>
+            <div class="air-auswahl">
+                <input type="radio" name="zeitraum" id="tag-heute" value="0" checked>
+                <label for="tag-heute">Heute</label>
+
+                <input type="radio" name="zeitraum" id="tag-morgen" value="1">
+                <label for="tag-morgen">Morgen</label>
+
+                <input type="radio" name="zeitraum" id="tag-uebermorgen" value="2">
+                <label for="tag-uebermorgen">Übermorgen</label>
+            </div>
+
+            <button class="mein-button air-berechnen" id="berechnen">Luft checken</button>
+        </section>
+
+        <!-- Rechts oben: Bild, kann später je nach Luftqualität wechseln -->
+        <aside class="air-bild">
+            <img src="img/luft.png" alt="Pusteblume vor blauem Himmel über einer Wiese">
+        </aside>
+
+    </main>
+
+    <!-- Unten: Empfehlungen, ploppen später nach der Berechnung auf -->
+    <section class="air-empfehlungen" id="empfehlungen">
+        <article class="air-empfehlung">
+            <h3>Luftqualität</h3>
+            <p>Luftqualitäts-Ampel mit Feinstaub PM2.5 und PM10 (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="air-empfehlung">
+            <h3>Pollen-Check</h3>
+            <p>Pollenbelastung der gewählten Allergene (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="air-empfehlung">
+            <h3>Wann lüften oder rausgehen?</h3>
+            <p>Empfohlenes Zeitfenster für die gewählte Aktivität (TO BE IMPLEMENTED)</p>
+        </article>
+    </section>
+
+    <footer class="air-disclaimer">
+        Alle Werte sind grobe Schätzungen und keine medizinische Beratung. Pollendaten gibt es nur für Europa.
+    </footer>
+
+    <script type="module" src="js/airmaxing.js"></script>
 </body>
 </html>

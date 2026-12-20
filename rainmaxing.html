@@ -3,12 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weathermaxing | Rainmaxing </title>
-     <link rel="stylesheet" href="style.css">
+    <title>Weathermaxing | Rainmaxing</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Weathermaxing</h1>
+    <!-- Kopfzeile: links Home, Mitte Seitenanzeige, rechts Ort (wie bei Sunmaxing) -->
+    <header class="kopfzeile">
+        <a href="hauptseite.html" class="home-button">⌂ Home</a>
 
+        <nav class="seitenanzeige">
+            <a href="sunmaxing.html">Sun</a>
+            <span>·</span>
+            <a href="rainmaxing.html" class="aktiv">Rain</a>
+            <span>·</span>
+            <a href="airmaxing.html">Air</a>
+        </nav>
+
+        <div class="ort">
+            <span id="ort-name">(ausgewählte Stadt)</span>
+            <a href="index.html" class="ort-aendern">Stadt ändern</a>
+        </div>
+
+    </header>
+
+    <!-- Oben: links Eingaben, rechts Regentropfen-Figur -->
+    <main class="rain-inhalt">
+
+        <section class="rain-eingaben">
+
+            <h2>Bevorzugtes Transportmittel</h2>
+            <div class="rain-auswahl">
+                <input type="radio" name="transport" id="transport-auto" value="auto">
+                <label for="transport-auto"><span class="rain-icon">🚗</span>Auto</label>
+
+                <input type="radio" name="transport" id="transport-fahrrad" value="fahrrad">
+                <label for="transport-fahrrad"><span class="rain-icon">🚲</span>Fahrrad</label>
+
+                <input type="radio" name="transport" id="transport-fuss" value="fuss">
+                <label for="transport-fuss"><span class="rain-icon">🚶</span>Zu Fuß</label>
+
+                <input type="radio" name="transport" id="transport-bahn" value="bahn">
+                <label for="transport-bahn"><span class="rain-icon">🚆</span>Bahn</label>
+            </div>
+
+            <h2>Möchten Sie Wasser sparen?</h2>
+            <div class="rain-wasser">
+                <label for="gefaess-groesse">Gefäßgröße</label>
+                <input type="number" id="gefaess-groesse" min="1" max="1000" step="1" placeholder="z. B. 10">
+                <span>Liter</span>
+                <span class="rain-icon">🪣</span>
+            </div>
+
+            <button class="mein-button rain-berechnen" id="berechnen">Regen-Check starten</button>
+        </section>
+
+        <!-- Rechts oben: Regentropfen-Figur -->
+        <aside class="rain-bild">
+            <div class="rain-bild-platzhalter">
+                💧<br>Bild: Regentropfen-Figur <br>(wechselt später je nach Regen, TO BE IMPLEMENTED)
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Mitte: zwei Vorhersage-Diagramme nebeneinander -->
+    <section class="rain-diagramme">
+        <article class="rain-diagramm">
+            <h3>Vorhersage Niederschlagswahrscheinlichkeit</h3>
+            <div class="rain-diagramm-flaeche" id="diagramm-wahrscheinlichkeit">
+                Diagramm: Wahrscheinlichkeit in % über Uhrzeit (TO BE IMPLEMENTED)
+            </div>
+        </article>
+
+        <article class="rain-diagramm">
+            <h3>Vorhersage Niederschlagsmenge</h3>
+            <div class="rain-diagramm-flaeche" id="diagramm-menge">
+                Diagramm: Menge in mm über Uhrzeit (TO BE IMPLEMENTED)
+            </div>
+        </article>
+    </section>
+
+    <!-- Unten: Empfehlungen, ploppen später nach dem Regen-Check auf -->
+    <section class="rain-empfehlungen" id="empfehlungen">
+        <article class="rain-empfehlung">
+            <h3>Outfit-Empfehlung</h3>
+            <p>Regenjacke, Poncho, Schirm … (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="rain-empfehlung">
+            <h3>Wasser sammeln</h3>
+            <p>Gefäß rausstellen: wann und wie lange (TO BE IMPLEMENTED)</p>
+        </article>
+
+        <article class="rain-empfehlung">
+            <h3>Unterwegs</h3>
+            <p>Tipp passend zum Transportmittel (TO BE IMPLEMENTED)</p>
+        </article>
+    </section>
+
+    <footer class="rain-disclaimer">
+        Alle Werte sind Vorhersagen und können sich ändern.
+    </footer>
+
+    <script type="module" src="js/rainmaxing.js"></script>
 </body>
 </html>

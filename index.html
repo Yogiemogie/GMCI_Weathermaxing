@@ -3,16 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weathermaxing</title>  
-    <link rel="stylesheet" href="style.css"> 
+    <title>Weathermaxing</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="index-seite">
 
-    <h1>Weathermaxing</h1>
-    <p>in </p>
+    <!-- Mitte: Begrüßung und Stadtsuche -->
+    <main class="index-inhalt">
 
-    <!-- Das ist der eigentliche Button -->
-    <a href="hauptseite.html" class="mein-button">Zur zweiten Seite</a>
+        <p class="index-willkommen">Welcome to …</p>
+        <h1 class="index-titel">WEATHERMAXXING</h1>
+        <p class="index-in">in</p>
 
+        <!-- Stadt eingeben oder eigenen Standort nehmen -->
+        <div class="index-suche">
+            <input type="text" id="stadt-eingabe" placeholder="Stadt eingeben …" aria-label="Stadt eingeben">
+            <button class="index-standort" id="standort-button" title="Meinen Standort verwenden">📍 Mein Standort</button>
+        </div>
+
+        <!-- Trefferliste: wird später per JS gefüllt (TO BE IMPLEMENTED) -->
+        <ul class="index-treffer" id="treffer-liste">
+            <li class="index-treffer-platzhalter">Treffer erscheinen hier, z. B. „Hannover, Niedersachsen, Deutschland“ (TO BE IMPLEMENTED)</li>
+        </ul>
+
+        <a href="hauptseite.html" class="mein-button index-start" id="start-button">START →</a>
+
+    </main>
+
+    <!-- Unten links: Mini-Vorschau mit den wichtigsten Warnungen -->
+    <aside class="index-vorschau">
+        <h3>⚠️ Mini-Vorschau</h3>
+        <p>Wichtigste Warnungen für die gewählte Stadt (TO BE IMPLEMENTED)</p>
+    </aside>
+
+    <script type="module" src="js/index.js"></script>
 </body>
 </html>

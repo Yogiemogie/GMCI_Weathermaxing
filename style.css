@@ -628,9 +628,6 @@ body {
 
 /* ---------- airmaxing ---------- */
  
-.air-auswahl label:hover {
-    border-color: #999;
-}
  
 /* Ausgewählt: grüner Rand, ganz ohne JavaScript */
 .air-inhalt,
@@ -661,22 +658,112 @@ body {
 }
  
 /* Auswahl-Buttons (Allergene, Aktivität, Zeitraum) */
+.air-auswahl label:hover {
+    border-color: #999;
+}
+
+.air-auswahl label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
 .air-auswahl {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
 }
- 
-/* Radio-Punkt und Checkbox verstecken, das Label ist der Button */
-.air-auswahl input[type="radio"],
-.air-auswahl input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-}
- 
 .air-auswahl label {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; 
+    justify-content: center;
+    gap: 4px;
+    min-width: 56px;
+    padding: 8px 12px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Ausgewählt: grüner Rand, ganz ohne JavaScript */
+.air-auswahl input:checked + label {
+    border-color: var(--air-akzent);
+    background: var(--air-akzent-hell);
+    font-weight: bold;
+}
+
+/* Tastatur-Bedienung sichtbar machen */
+.air-auswahl input:focus-visible + label {
+    outline: 2px solid #007BFF;
+    outline-offset: 2px;
+}
+
+.air-icon {
+    font-size: 28px;
+}
+
+.air-berechnen {
+    margin-top: 24px;
+    background-color: var(--air-akzent);
+}
+
+.air-berechnen:hover {
+    background-color: var(--air-akzent-dunkel);
+}
+
+.air-bild img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+}
+
+/* Unten: drei Empfehlungs-Karten nebeneinander */
+.air-empfehlungen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 8px 24px 16px;
+}
+
+.air-empfehlung {
+    padding: 16px;
+    background: white;
+    border: 1px solid #e2e2ea;
+    border-top: 4px solid var(--air-akzent);
+    border-radius: 12px;
+}
+
+.air-empfehlung h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.air-empfehlung p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Später per JS: Klasse "versteckt" entfernen, dann ploppen die Karten auf */
+.air-empfehlungen.versteckt {
+    display: none;
+}
+
+.air-disclaimer {
+    padding: 20px 24px 16px;
+    text-align: right;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Schmale Bildschirme: Karten untereinander */
+@media (max-width: 800px) {
+    .air-empfehlungen {
+        grid-template-columns: 1fr;
+    }
+}

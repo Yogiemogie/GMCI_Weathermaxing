@@ -1,10 +1,8 @@
 import { holeWetter } from "./api.js";
+import { leseOrt, zeigeOrt } from "./ort.js";
 
-// Vorerst fest Hannover, später kommt der Ort aus ort.js
-const ort = { name: "Hannover", lat: 52.37, lon: 9.73 };
-
-// Stadt oben rechts anzeigen
-document.getElementById("ort-name").textContent = ort.name;
+const ort = leseOrt();
+zeigeOrt();
 
 // Feld für die Sun-Werte
 const sunWerte = document.getElementById("sun-werte");

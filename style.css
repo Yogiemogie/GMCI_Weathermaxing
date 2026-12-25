@@ -158,6 +158,15 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background: linear-gradient(180deg, #8ec5f5 0%, #d6e9fb 55%, #fdf0dc 100%) fixed;
+}
+
+/* Kopfzeile auf Hauptseite und Sun-Seite leicht durchsichtig */
+.hauptseite .kopfzeile,
+.sun-seite .kopfzeile {
+    background: rgba(255, 255, 255, 0.6);
+    border-bottom: none;
+    margin-bottom: 20px;
 }
 
 
@@ -244,6 +253,8 @@ html:has(.seitenanzeige) {
     flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 24px 24px;
 }
 
 /* Inhalt jeder Spalte mittig untereinander: Button, Icon, Werte */
@@ -251,35 +262,69 @@ html:has(.seitenanzeige) {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;  
-    padding-top: 45vh;             
+    justify-content: flex-start;
     gap: 16px;
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 32vh 24px 24px;
     background-size: cover;
     background-position: center;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 40, 80, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Karte hebt sich an, wenn die Maus darüber ist */
+.modus:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(0, 40, 80, 0.35);
 }
 
 .icon {
     font-size: 48px;
 }
 
+/* Datenkarte auf dem Bild: hell mit dunkler Schrift */
 .werte {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 380px;
+    padding: 14px 20px;
     text-align: center;
+    color: #1d2b3a;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 16px;
+}
+
+/* Hauptwert groß */
+.werte-gross {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Darunter: links Name, rechts Wert */
+.werte-zeile {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     margin: 0;
-    padding: 5px;
-    font-size: 24px;
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
-    border-radius: 6px;
+    padding: 7px 0;
+    font-size: 16px;
+    border-top: 1px solid rgba(29, 43, 58, 0.15);
 }
 
-.modus-rain {border-radius: 5%;  background-image: url("img/regen2.png"); 
-
+.werte-name {
+    color: #4a5a6a;
+    white-space: nowrap;
 }
-.modus-sun  {border-radius: 5%; background-image: url("img/Sonne.png"); }
 
-.modus-air  {border-radius: 5%; background-image: url("img/luft.png"); background-position: 9% 50% }
+.werte-wert {
+    font-weight: bold;
+    text-align: right;
+}
+
+.modus-sun  { background-image: url("img/Sonne.png"); }
+.modus-rain { background-image: url("img/regen2.png"); }
+.modus-air  { background-image: url("img/luft.png"); background-position: 9% 50%; }
 
 
 /* ---------- sunmaxing ---------- */
@@ -474,6 +519,94 @@ html:has(.seitenanzeige) {
     text-align: right;
     font-size: 12px;
     color: #888;
+}
+
+
+/* Sonniges Design, gilt nur auf der Sun-Seite (body class="sun-seite") */
+/* Hintergrund: Sonnenschein oben rechts, darunter warmer Verlauf */
+.sun-seite {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 236, 160, 0.6) 15%, rgba(255, 236, 160, 0) 45%) fixed,
+        linear-gradient(180deg, #ffc65c 0%, #ffe3a8 50%, #fff6e3 100%) fixed;
+}
+
+/* Freigehaltener Scrollbalken-Streifen rechts: gelb statt weiß */
+html:has(.sun-seite) {
+    background-color: #ffe3a8;
+}
+
+.sun-seite .sun-inhalt {
+    gap: 24px;
+    padding: 0 24px 24px;
+}
+
+/* Eingaben und Bild als schwebende Karten */
+.sun-seite .sun-eingaben,
+.sun-seite .sun-bild-platzhalter,
+.sun-seite .sun-empfehlung {
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(140, 80, 0, 0.18);
+}
+
+.sun-seite .sun-eingaben {
+    padding: 4px 24px 24px;
+}
+
+/* Bild-Karte so hoch wie die Eingaben */
+.sun-seite .sun-bild-platzhalter {
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.sun-seite .sun-empfehlungen {
+    gap: 24px;
+    padding: 0 24px 16px;
+}
+
+.sun-seite .sun-empfehlung {
+    padding: 20px 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sun-seite .sun-empfehlung:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(140, 80, 0, 0.28);
+}
+
+/* Orange statt Blau: Auswahl, Slider-Griffe, Button */
+.sun-seite .sun-auswahl input:checked + label {
+    border-color: #f08c00;
+    background: #fff0cc;
+}
+
+/* Tastatur-Bedienung sichtbar machen */
+.sun-seite .sun-auswahl input:focus-visible + label {
+    outline: 2px solid #8a4b00;
+    outline-offset: 2px;
+}
+
+.sun-seite .sun-zeit-slider input[type="range"]::-webkit-slider-thumb {
+    background: #f08c00;
+}
+
+.sun-seite .sun-zeit-slider input[type="range"]::-moz-range-thumb {
+    background: #f08c00;
+}
+
+.sun-seite .sun-berechnen {
+    background-color: #ffa01f;
+    color: #3d2400;
+}
+
+.sun-seite .sun-berechnen:hover {
+    background-color: #f08c00;
+}
+
+.sun-seite .sun-disclaimer {
+    color: #6b5530;
 }
 
 

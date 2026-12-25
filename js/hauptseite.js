@@ -28,6 +28,15 @@ function regenStaerke(mmProStunde) {
     return "sehr stark";
 }
 
+// Stufen des UV-Index (WHO)
+function uvStufe(uv) {
+    if (uv < 3) return "niedrig";
+    if (uv < 6) return "mäßig";
+    if (uv < 8) return "hoch";
+    if (uv < 11) return "sehr hoch";
+    return "extrem";
+}
+
 // Stufen des europäischen Luftqualitätsindex
 function luftStufe(aqi) {
     if (aqi < 20) return "gut";
@@ -39,32 +48,44 @@ function luftStufe(aqi) {
 }
 
 
-// ---------- Texte für die drei Spalten ----------
+// ---------- Daten für die drei Spalten ----------
+// Jede Funktion gibt zurück: gross = Hauptwert, zeilen = [Name, Wert]
 
-async function sunText() {
+async function sunDaten() {
     const daten = await holeWetter(ort.lat, ort.lon, "current=temperature_2m,uv_index");
-    const temperatur = Math.round(daten.current.temperature_2m);
-    const uv = daten.current.uv_index.toFixed(1);
-    return `UV ${uv} · ${temperatur} °C`;
+    const uv = daten.current.uv_index;
+
+    return {
+        gross: `${Math.round(daten.current.temperature_2m)} °C`,
+        zeilen: [["UV-Index", `${uv.toFixed(1)} (${uvStufe(uv)})`]]
+    };
 }
 
 // Wind jetzt, dazu Regen und stärkster Wind der nächsten 24 Stunden
-async function rainText() {
+async function rainDaten() {
     const daten = await holeWetter(ort.lat, ort.lon,
         "current=wind_speed_10m,wind_direction_10m" +
         "&minutely_15=precipitation,snowfall&forecast_minutely_15=97" +
         "&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=24");
+    const regen = regenDaten(daten.minutely_15);
 
-    return regenZeile(daten.minutely_15) + "\n" + windJetztZeile(daten.current) + "\n" + windMaxZeile(daten.hourly);
+    return {
+        gross: regen.gross,
+        zeilen: [
+            regen.zeile,
+            ["Wind jetzt", windJetzt(daten.current)],
+            ["Max. Wind", windMax(daten.hourly)]
+        ]
+    };
 }
 
-function regenZeile(werte) {
+function regenDaten(werte) {
     const zeiten = werte.time;
     const mengen = werte.precipitation;   // mm in den 15 Minuten VOR der Uhrzeit
 
     // Erste Viertelstunde mit Niederschlag. Stelle 0 ist schon vorbei.
     const start = mengen.findIndex((menge, i) => i > 0 && menge >= 0.1);
-    if (start === -1) return "Kein Regen in den nächsten 24 h";
+    if (start === -1) return { gross: "Kein Regen", zeile: ["Zeitraum", "nächste 24 h"] };
 
     // Stärkste Viertelstunde, mal 4 = mm pro Stunde
     const maximum = Math.max(...mengen.slice(1)) * 4;
@@ -73,36 +94,43 @@ function regenZeile(werte) {
     const beginn = zeiten[start - 1];     // die Viertelstunde beginnt 15 Minuten früher
     const wann = start === 1 ? "jetzt" : `ab ${uhrzeit(beginn, zeiten[0])}`;
 
-    return `${art} ${wann}, max. ${maximum.toFixed(1)} mm/h (${regenStaerke(maximum)})`;
+    return {
+        gross: `${art} ${wann}`,
+        zeile: ["Stärke", `max. ${maximum.toFixed(1)} mm/h (${regenStaerke(maximum)})`]
+    };
 }
 
-function windJetztZeile(aktuell) {
+function windJetzt(aktuell) {
     const richtung = himmelsrichtung(aktuell.wind_direction_10m);
-    return `Wind jetzt ${Math.round(aktuell.wind_speed_10m)} km/h aus ${richtung}`;
+    return `${Math.round(aktuell.wind_speed_10m)} km/h aus ${richtung}`;
 }
 
-function windMaxZeile(werte) {
+function windMax(werte) {
     const staerkster = Math.max(...werte.wind_speed_10m);
     const i = werte.wind_speed_10m.indexOf(staerkster);
     const richtung = himmelsrichtung(werte.wind_direction_10m[i]);
     const wann = uhrzeit(werte.time[i], werte.time[0]);
 
-    return `max. ${Math.round(staerkster)} km/h aus ${richtung} (${wann})`;
+    return `${Math.round(staerkster)} km/h aus ${richtung} (${wann})`;
 }
 
 // Luftqualität jetzt und stärkste Pollen der nächsten 24 Stunden
-async function airText() {
+async function airDaten() {
     const daten = await holeLuft(ort.lat, ort.lon,
         "current=european_aqi&forecast_hours=24" +
         "&hourly=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen");
-
     const aqi = daten.current.european_aqi;
-    const luft = aqi === null ? "Luft: keine Daten" : `Luft ${luftStufe(aqi)} (Index ${Math.round(aqi)})`;
 
-    return luft + "\n" + pollenZeile(daten.hourly);
+    return {
+        gross: aqi === null ? "Keine Luftdaten" : `Luft ${luftStufe(aqi)}`,
+        zeilen: [
+            ["Luftindex", aqi === null ? "keine Daten" : Math.round(aqi)],
+            ["Pollen", pollenMax(daten.hourly)]
+        ]
+    };
 }
 
-function pollenZeile(werte) {
+function pollenMax(werte) {
     const arten = {
         alder_pollen: "Erle",
         birch_pollen: "Birke",
@@ -125,9 +153,9 @@ function pollenZeile(werte) {
         }
     }
 
-    if (maximum === -1) return "Pollen: keine Daten";
-    if (maximum < 1) return "Kaum Pollen";
-    return `Pollen max. ${Math.round(maximum)}/m³ (${staerkste})`;
+    if (maximum === -1) return "keine Daten";
+    if (maximum < 1) return "kaum";
+    return `max. ${Math.round(maximum)}/m³ (${staerkste})`;
 }
 
 
@@ -201,20 +229,36 @@ async function zeigeWarnung() {
 
 // ---------- Anzeigen ----------
 
-// Schreibt den Text in das Feld. Geht etwas schief, betrifft es nur diese Spalte.
-async function zeige(id, holeText) {
+// Erstellt ein Element mit Klasse und Text
+function element(art, klasse, text) {
+    const neu = document.createElement(art);
+    neu.className = klasse;
+    neu.textContent = text;
+    return neu;
+}
+
+// Füllt das Feld. Geht etwas schief, betrifft es nur diese Spalte.
+async function zeige(id, holeDaten) {
     const feld = document.getElementById(id);
-    feld.innerText = "Lade Daten …";
+    feld.textContent = "Lade Daten …";
 
     try {
-        feld.innerText = await holeText();   // innerText macht aus \n einen Zeilenumbruch
+        const daten = await holeDaten();
+        feld.textContent = "";
+        feld.append(element("p", "werte-gross", daten.gross));
+
+        for (const [name, wert] of daten.zeilen) {
+            const zeile = element("p", "werte-zeile", "");
+            zeile.append(element("span", "werte-name", name), element("span", "werte-wert", wert));
+            feld.append(zeile);
+        }
     } catch (fehler) {
-        feld.innerText = "Gerade nicht verfügbar";
+        feld.textContent = "Gerade nicht verfügbar";
         console.error(fehler);
     }
 }
 
-zeige("sun-werte", sunText);
-zeige("rain-werte", rainText);
-zeige("air-werte", airText);
+zeige("sun-werte", sunDaten);
+zeige("rain-werte", rainDaten);
+zeige("air-werte", airDaten);
 zeigeWarnung();

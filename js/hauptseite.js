@@ -1,21 +1,220 @@
-import { holeWetter } from "./api.js";
+import { holeWetter, holeLuft } from "./api.js";
 import { leseOrt, zeigeOrt } from "./ort.js";
 
 const ort = leseOrt();
 zeigeOrt();
 
-// Feld für die Sun-Werte
-const sunWerte = document.getElementById("sun-werte");
-sunWerte.textContent = "Lade Wetter …";
 
-try {
+// ---------- Hilfsfunktionen ----------
+
+// Macht aus "2026-12-25T15:30" → "15:30", am nächsten Tag → "morgen 15:30"
+// "jetzt" ist die erste Zeit aus den Daten
+function uhrzeit(zeit, jetzt) {
+    const morgen = zeit.slice(0, 10) !== jetzt.slice(0, 10);
+    return (morgen ? "morgen " : "") + zeit.slice(11, 16);
+}
+
+// Macht aus Grad eine Himmelsrichtung, z. B. 225 → "SW"
+function himmelsrichtung(grad) {
+    const richtungen = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"];
+    return richtungen[Math.round(grad / 45) % 8];
+}
+
+// Regenstärke nach den Stufen des Deutschen Wetterdienstes (mm pro Stunde)
+function regenStaerke(mmProStunde) {
+    if (mmProStunde < 2.5) return "leicht";
+    if (mmProStunde < 10) return "mäßig";
+    if (mmProStunde < 50) return "stark";
+    return "sehr stark";
+}
+
+// Stufen des europäischen Luftqualitätsindex
+function luftStufe(aqi) {
+    if (aqi < 20) return "gut";
+    if (aqi < 40) return "ordentlich";
+    if (aqi < 60) return "mäßig";
+    if (aqi < 80) return "schlecht";
+    if (aqi < 100) return "sehr schlecht";
+    return "extrem schlecht";
+}
+
+
+// ---------- Texte für die drei Spalten ----------
+
+async function sunText() {
     const daten = await holeWetter(ort.lat, ort.lon, "current=temperature_2m,uv_index");
-
     const temperatur = Math.round(daten.current.temperature_2m);
     const uv = daten.current.uv_index.toFixed(1);
-
-    sunWerte.textContent = `UV ${uv} · ${temperatur} °C`;
-} catch (fehler) {
-    sunWerte.textContent = "Wetter gerade nicht verfügbar";
-    console.error(fehler);
+    return `UV ${uv} · ${temperatur} °C`;
 }
+
+// Wind jetzt, dazu Regen und stärkster Wind der nächsten 24 Stunden
+async function rainText() {
+    const daten = await holeWetter(ort.lat, ort.lon,
+        "current=wind_speed_10m,wind_direction_10m" +
+        "&minutely_15=precipitation,snowfall&forecast_minutely_15=97" +
+        "&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=24");
+
+    return regenZeile(daten.minutely_15) + "\n" + windJetztZeile(daten.current) + "\n" + windMaxZeile(daten.hourly);
+}
+
+function regenZeile(werte) {
+    const zeiten = werte.time;
+    const mengen = werte.precipitation;   // mm in den 15 Minuten VOR der Uhrzeit
+
+    // Erste Viertelstunde mit Niederschlag. Stelle 0 ist schon vorbei.
+    const start = mengen.findIndex((menge, i) => i > 0 && menge >= 0.1);
+    if (start === -1) return "Kein Regen in den nächsten 24 h";
+
+    // Stärkste Viertelstunde, mal 4 = mm pro Stunde
+    const maximum = Math.max(...mengen.slice(1)) * 4;
+
+    const art = werte.snowfall[start] > 0 ? "Schnee" : "Regen";
+    const beginn = zeiten[start - 1];     // die Viertelstunde beginnt 15 Minuten früher
+    const wann = start === 1 ? "jetzt" : `ab ${uhrzeit(beginn, zeiten[0])}`;
+
+    return `${art} ${wann}, max. ${maximum.toFixed(1)} mm/h (${regenStaerke(maximum)})`;
+}
+
+function windJetztZeile(aktuell) {
+    const richtung = himmelsrichtung(aktuell.wind_direction_10m);
+    return `Wind jetzt ${Math.round(aktuell.wind_speed_10m)} km/h aus ${richtung}`;
+}
+
+function windMaxZeile(werte) {
+    const staerkster = Math.max(...werte.wind_speed_10m);
+    const i = werte.wind_speed_10m.indexOf(staerkster);
+    const richtung = himmelsrichtung(werte.wind_direction_10m[i]);
+    const wann = uhrzeit(werte.time[i], werte.time[0]);
+
+    return `max. ${Math.round(staerkster)} km/h aus ${richtung} (${wann})`;
+}
+
+// Luftqualität jetzt und stärkste Pollen der nächsten 24 Stunden
+async function airText() {
+    const daten = await holeLuft(ort.lat, ort.lon,
+        "current=european_aqi&forecast_hours=24" +
+        "&hourly=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen");
+
+    const aqi = daten.current.european_aqi;
+    const luft = aqi === null ? "Luft: keine Daten" : `Luft ${luftStufe(aqi)} (Index ${Math.round(aqi)})`;
+
+    return luft + "\n" + pollenZeile(daten.hourly);
+}
+
+function pollenZeile(werte) {
+    const arten = {
+        alder_pollen: "Erle",
+        birch_pollen: "Birke",
+        grass_pollen: "Gräser",
+        mugwort_pollen: "Beifuß",
+        olive_pollen: "Olive",
+        ragweed_pollen: "Ambrosia"
+    };
+
+    let maximum = -1;
+    let staerkste = "";
+
+    for (const art in arten) {
+        // Außerhalb von Europa gibt es keine Pollendaten (null)
+        const zahlen = werte[art].filter((wert) => wert !== null);
+        const hoechster = Math.max(-1, ...zahlen);
+        if (hoechster > maximum) {
+            maximum = hoechster;
+            staerkste = arten[art];
+        }
+    }
+
+    if (maximum === -1) return "Pollen: keine Daten";
+    if (maximum < 1) return "Kaum Pollen";
+    return `Pollen max. ${Math.round(maximum)}/m³ (${staerkste})`;
+}
+
+
+// ---------- Warnung für Wetterfühlige ----------
+
+// 0 = gering, 1 = mittel, 2 = hoch. Steigen und Fallen zählen gleich viel.
+function stufe(aenderung, abMittel, abHoch) {
+    const betrag = Math.abs(aenderung);
+    if (betrag >= abHoch) return 2;
+    if (betrag >= abMittel) return 1;
+    return 0;
+}
+
+// Prüft auf einen Wetterumschwung (eigene Faustregeln, siehe Konzept)
+function pruefeUmschwung(daten) {
+    // Stelle 0 = vor 24 Stunden, 24 = jetzt, 48 = in 24 Stunden
+    const druck = daten.hourly.pressure_msl;
+    const bisher = Math.round(druck[24] - druck[0]);
+    const kommend = Math.round(druck[48] - druck[24]);
+
+    // Höchsttemperatur: heute minus gestern
+    const [gestern, heute] = daten.daily.temperature_2m_max;
+    const temperatur = Math.round(heute - gestern);
+
+    // Beim Luftdruck zählt die größere der beiden Änderungen
+    const kommt = Math.abs(kommend) >= Math.abs(bisher);
+    const druckAenderung = kommt ? kommend : bisher;
+
+    const druckStufe = stufe(druckAenderung, 4, 8);     // hPa
+    const temperaturStufe = stufe(temperatur, 5, 8);    // °C
+
+    const gruende = [];
+    if (druckStufe > 0) {
+        const hPa = Math.abs(druckAenderung);
+        gruende.push(kommt
+            ? `Der Luftdruck ${druckAenderung > 0 ? "steigt" : "fällt"} in den nächsten 24 h um ${hPa} hPa.`
+            : `Der Luftdruck ist in den letzten 24 h um ${hPa} hPa ${druckAenderung > 0 ? "gestiegen" : "gefallen"}.`);
+    }
+    if (temperaturStufe > 0) {
+        gruende.push(`Heute ist es ${Math.abs(temperatur)} °C ${temperatur > 0 ? "wärmer" : "kälter"} als gestern.`);
+    }
+
+    return { stufe: Math.max(druckStufe, temperaturStufe), gruende };
+}
+
+// Zeigt das Banner nur, wenn es einen Umschwung gibt
+async function zeigeWarnung() {
+    const banner = document.getElementById("warnung");
+
+    try {
+        const daten = await holeWetter(ort.lat, ort.lon,
+            "hourly=pressure_msl&past_hours=24&forecast_hours=25" +
+            "&daily=temperature_2m_max&past_days=1&forecast_days=1");
+        const umschwung = pruefeUmschwung(daten);
+
+        if (umschwung.stufe === 0) return;   // Banner bleibt versteckt
+
+        const titel = umschwung.stufe === 2 ? "Starker Wetterumschwung" : "Wetterumschwung";
+        banner.innerText =
+            `⚠️ ${titel}: ${umschwung.gruende.join(" ")}\n` +
+            "Wetterfühlige können Kopfschmerzen oder Kreislaufprobleme bekommen. Grobe Schätzung, keine medizinische Beratung.";
+        banner.classList.toggle("warnung-hoch", umschwung.stufe === 2);
+    } catch (fehler) {
+        banner.innerText = "Hinweis für Wetterfühlige gerade nicht verfügbar";
+        console.error(fehler);
+    }
+
+    banner.hidden = false;
+}
+
+
+// ---------- Anzeigen ----------
+
+// Schreibt den Text in das Feld. Geht etwas schief, betrifft es nur diese Spalte.
+async function zeige(id, holeText) {
+    const feld = document.getElementById(id);
+    feld.innerText = "Lade Daten …";
+
+    try {
+        feld.innerText = await holeText();   // innerText macht aus \n einen Zeilenumbruch
+    } catch (fehler) {
+        feld.innerText = "Gerade nicht verfügbar";
+        console.error(fehler);
+    }
+}
+
+zeige("sun-werte", sunText);
+zeige("rain-werte", rainText);
+zeige("air-werte", airText);
+zeigeWarnung();

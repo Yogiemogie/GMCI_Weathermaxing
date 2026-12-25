@@ -168,6 +168,8 @@ body {
     align-items: center;
     padding: 12px 24px;
     border-bottom: 3px solid #ccc;
+    box-sizing: border-box;   /* neu: Abstand und Linie zählen zur Höhe dazu */
+    min-height: 59px;
 }
 
 .kopfzeile .ort {
@@ -190,6 +192,10 @@ body {
 }
 
 /* Sun · Rain · Air, aktuelle Seite fett */
+/* Platz für den Scrollbalken freihalten, damit die Kopfzeile nicht springt */
+html:has(.seitenanzeige) {
+    scrollbar-gutter: stable;
+}
 .seitenanzeige {
     display: flex;
     gap: 10px;
@@ -200,6 +206,8 @@ body {
 .seitenanzeige a {
     color: #666;
     text-decoration: none;
+    width: 45px;            /* neu */
+    text-align: center;     /* neu */
 }
 
 .seitenanzeige a.aktiv {
@@ -224,6 +232,11 @@ body {
     text-align: center;
     background-color: #fff3cd;
     border-radius: 6px;
+}
+
+/* Starker Wetterumschwung: rot statt gelb */
+.warnung-hoch {
+    background-color: #f8d7da;
 }
 
 /* Drei gleich breite Spalten */
@@ -261,12 +274,12 @@ body {
     border-radius: 6px;
 }
 
-.modus-rain { background-image: url("img/regen.png"); 
+.modus-rain {border-radius: 5%;  background-image: url("img/regen2.png"); 
 
 }
-.modus-sun  { background-image: url("img/Sonne.png"); }
+.modus-sun  {border-radius: 5%; background-image: url("img/Sonne.png"); }
 
-.modus-air  { background-image: url("img/luft.png"); }
+.modus-air  {border-radius: 5%; background-image: url("img/luft.png"); background-position: 9% 50% }
 
 
 /* ---------- sunmaxing ---------- */

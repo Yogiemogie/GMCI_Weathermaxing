@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-215 -215 430 430" role="img" aria-label="Sonne mit Sonnenbrille">
+  <defs>
+    <radialGradient id="koerper" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="0.55" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ffab1a"/>
+    </radialGradient>
+    <linearGradient id="glas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2b3a"/>
+      <stop offset="1" stop-color="#4a6480"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Strahlen -->
+  <g fill="#ff9f1c" stroke="#ff9f1c" stroke-width="8" stroke-linejoin="round">
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(0.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(22.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(45.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(67.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(90.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(112.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(135.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(157.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(180.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(202.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(225.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(247.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(270.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(292.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(315.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(337.5)"/>
+  </g>
+
+  <!-- Körper und Wangen -->
+  <circle r="100" fill="url(#koerper)" stroke="#f08c00" stroke-width="5"/>
+  <g fill="#ff7f50" opacity="0.45">
+    <ellipse cx="-62" cy="24" rx="16" ry="10"/>
+    <ellipse cx="62" cy="24" rx="16" ry="10"/>
+  </g>
+
+  <!-- Gesicht: cool mit Sonnenbrille -->
+  <path d="M-28 46 Q14 70 44 36" fill="none" stroke="#4a2b00" stroke-width="7" stroke-linecap="round"/>
+  <path d="M18 -52 Q36 -66 54 -54" fill="none" stroke="#4a2b00" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#111a24" stroke-linejoin="round">
+    <path d="M-72 -27 L-90 -32 M72 -27 L90 -32" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-12 -24 Q0 -32 12 -24" fill="none" stroke-width="9"/>
+    <path d="M-76 -34 H-10 Q-8 18 -40 18 Q-74 18 -76 -34 Z" fill="url(#glas)" stroke-width="7"/>
+    <path d="M76 -34 H10 Q8 18 40 18 Q74 18 76 -34 Z" fill="url(#glas)" stroke-width="7"/>
+  </g>
+  <g fill="white" opacity="0.55">
+    <path d="M-62 -27 H-46 L-58 2 Q-65 -8 -66 -22 Z"/>
+    <path d="M24 -27 H40 L26 5 Q19 -4 18 -14 Z"/>
+  </g>
+</svg>

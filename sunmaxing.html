@@ -66,9 +66,12 @@
 
                 <input type="radio" name="outfit" id="outfit-shorts" value="0.4">
                 <label for="outfit-shorts"><span class="sun-outfit-icon">🩳</span>Shorts</label>
+
+                <input type="checkbox" id="kopfbedeckung">
+                <label for="kopfbedeckung" class="sun-kopf"><span class="sun-outfit-icon">🧢</span>Kopfbedeckung</label>
             </div>
 
-            <h2>Zeitraum</h2>
+            <h2>Zeitraum (heute)</h2>
             <div class="sun-zeit-slider">
                 <div class="sun-zeit-spur"></div>
                 <input type="range" id="zeit-start" min="0" max="1440" step="15" value="720" aria-label="Startzeit">
@@ -80,32 +83,47 @@
             <p class="sun-zeit-anzeige" id="zeit-anzeige">12:00 – 13:00 Uhr</p>
 
             <button class="mein-button sun-berechnen" id="berechnen">Gains berechnen</button>
+            <span class="sun-hinweis" id="hinweis" role="status"></span>
         </section>
 
-        <!-- Rechts oben: Bild, das später mit dem Outfit wechselt -->
+        <!-- Rechts oben: Sonne, sunmaxing.js wechselt sie je nach Ergebnis -->
         <aside class="sun-bild">
             <div class="sun-bild-platzhalter">
-                Bild: Figur <br>(wechselt später wenn Input getan oder nicht, TO BE IMPLEMENTED)
+                <img src="img/sonne-frage.svg" id="sun-figur" alt="Sonne mit Fragezeichen">
             </div>
         </aside>
 
     </main>
 
-    <!-- Unten: Empfehlungen, ploppen später nach der Berechnung auf -->
-    <section class="sun-empfehlungen" id="empfehlungen">
+    <!-- Unten: Empfehlungen, sunmaxing.js zeigt sie nach der Berechnung -->
+    <section class="sun-empfehlungen versteckt" id="empfehlungen">
         <article class="sun-empfehlung">
-            <h3> Hitze und Sonnenstich</h3>
-            <p>Gefühlte Temperatur, Hitze-Ampel, Sonnenstich-Risiko (TO BE IMPLEMENTED)</p>
+            <h3>Hitze und Sonnenstich</h3>
+            <p class="sun-gross" id="hitze-wert"></p>
+            <p class="sun-status"><span class="sun-ampel" id="hitze-ampel"></span><span id="hitze-stufe"></span></p>
+            <div id="hitze-texte"></div>
         </article>
 
         <article class="sun-empfehlung">
             <h3>Vitamin-D-Gains</h3>
-            <p>Gains-Meter mit Tagesziel und Sonnenbrand-Grenze (TO BE IMPLEMENTED)</p>
+            <p class="sun-gross" id="gains-wert"></p>
+
+            <!-- Gains-Meter: das rechte Ende ist die Sonnenbrand-Grenze -->
+            <div class="sun-meter">
+                <div class="sun-meter-balken" id="meter-balken"></div>
+                <div class="sun-meter-ziel" id="meter-ziel"><span>Ziel 800</span></div>
+            </div>
+            <div class="sun-meter-skala"><span>0</span><span id="meter-max"></span></div>
+
+            <p class="sun-status" id="gains-status"></p>
+            <div id="gains-texte"></div>
         </article>
 
         <article class="sun-empfehlung">
-            <h3> Wann rausgehen?</h3>
-            <p>Empfohlenes Zeitfenster (TO BE IMPLEMENTED)</p>
+            <h3>Wann rausgehen?</h3>
+            <p class="sun-gross" id="fenster-wert"></p>
+            <p class="sun-status" id="fenster-status"></p>
+            <div id="fenster-texte"></div>
         </article>
     </section>
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-215 -215 430 430" role="img" aria-label="Freundliche Sonne">
+  <defs>
+    <radialGradient id="koerper" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="0.55" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ffab1a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Strahlen -->
+  <g fill="#ff9f1c" stroke="#ff9f1c" stroke-width="8" stroke-linejoin="round">
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(0.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(22.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(45.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(67.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(90.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(112.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(135.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(157.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(180.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(202.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(225.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(247.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(270.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(292.5)"/>
+    <path d="M-24 -102 Q0 -186 24 -102 Z" transform="rotate(315.0)"/>
+    <path d="M-17 -102 Q0 -156 17 -102 Z" transform="rotate(337.5)"/>
+  </g>
+
+  <!-- Körper und Wangen -->
+  <circle r="100" fill="url(#koerper)" stroke="#f08c00" stroke-width="5"/>
+  <g fill="#ff7f50" opacity="0.45">
+    <ellipse cx="-62" cy="24" rx="16" ry="10"/>
+    <ellipse cx="62" cy="24" rx="16" ry="10"/>
+  </g>
+
+  <!-- Gesicht: freundlich -->
+  <g>
+    <ellipse cx="-32" cy="-12" rx="14" ry="19" fill="#4a2b00"/>
+    <circle cx="-27" cy="-19" r="5.5" fill="white"/>
+    <ellipse cx="32" cy="-12" rx="14" ry="19" fill="#4a2b00"/>
+    <circle cx="37" cy="-19" r="5.5" fill="white"/>
+  </g>
+  <g fill="none" stroke="#4a2b00" stroke-width="7" stroke-linecap="round">
+    <path d="M-48 -46 Q-34 -56 -20 -48"/>
+    <path d="M20 -48 Q34 -56 48 -46"/>
+  </g>
+  <path d="M-38 28 Q0 38 38 28 Q32 70 0 70 Q-32 70 -38 28 Z" fill="#8a2b0e" stroke="#4a2b00" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M-21 60 Q0 44 21 60 Q12 67 0 67 Q-12 67 -21 60 Z" fill="#ff7b6b"/>
+</svg>

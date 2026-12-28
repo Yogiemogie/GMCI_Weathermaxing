@@ -348,8 +348,8 @@ html:has(.seitenanzeige) {
     gap: 8px;
 }
 
-/* Den runden Radio-Punkt verstecken, das Label ist der Button */
-.sun-auswahl input[type="radio"] {
+/* Radio-Punkt und Häkchen verstecken, das Label ist der Button */
+.sun-auswahl input {
     position: absolute;
     opacity: 0;
 }
@@ -436,6 +436,7 @@ html:has(.seitenanzeige) {
 .sun-zeit-slider input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     pointer-events: auto;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
     margin-top: 4px;
@@ -447,6 +448,7 @@ html:has(.seitenanzeige) {
 
 .sun-zeit-slider input[type="range"]::-moz-range-thumb {
     pointer-events: auto;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -455,12 +457,21 @@ html:has(.seitenanzeige) {
     cursor: grab;
 }
 
+/* Der Griff ist 20px breit, seine Mitte läuft also von 10px bis 10px vor dem Ende */
 .sun-zeit-skala {
     display: flex;
     justify-content: space-between;
     margin-top: 4px;
+    padding: 0 10px;
     font-size: 12px;
     color: #666;
+}
+
+/* Breite 0: alle Abstände gleich groß, die Zahl steht mittig auf ihrem Punkt */
+.sun-zeit-skala span {
+    display: flex;
+    justify-content: center;
+    width: 0;
 }
 
 .sun-zeit-anzeige {
@@ -480,6 +491,11 @@ html:has(.seitenanzeige) {
     background: white;
     border: 2px dashed #bbb;
     border-radius: 12px;
+}
+
+.sun-bild-platzhalter img {
+    width: 100%;
+    max-width: 320px;
 }
 
 /* Unten: drei Empfehlungs-Karten nebeneinander */
@@ -508,7 +524,100 @@ html:has(.seitenanzeige) {
     color: #555;
 }
 
-/* Später per JS: Klasse "versteckt" entfernen, dann ploppen die Karten auf */
+/* Kopfbedeckung: etwas Abstand, weil man sie zusätzlich zum Outfit wählt */
+.sun-kopf {
+    margin-left: 24px;
+}
+
+/* Hinweis neben dem Button, z. B. "Bitte wähle ..." */
+.sun-hinweis {
+    margin-left: 12px;
+    font-size: 14px;
+}
+
+/* Ergebnis-Karten: großer Wert, Stufe, Texte */
+.sun-empfehlung .sun-gross {
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #3d2400;
+}
+
+.sun-empfehlung .sun-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #3d2400;
+}
+
+.sun-empfehlung .sun-text {
+    margin-bottom: 6px;
+}
+
+.sun-empfehlung .sun-warnung {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    color: #7a1420;
+    background: #f8d7da;
+    border-radius: 8px;
+}
+
+/* Farben für Hitze-Ampel und Gains-Meter */
+.sun-gruen  { background: #2f9e44; }
+.sun-gelb   { background: #f2b705; }
+.sun-orange { background: #f0720c; }
+.sun-rot    { background: #d6262f; }
+
+.sun-ampel {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+/* Gains-Meter: der rote Rand rechts ist die Sonnenbrand-Grenze */
+.sun-meter {
+    position: relative;
+    height: 18px;
+    margin-top: 26px;             /* Platz für "Ziel 800" */
+    background: #e6e0d4;
+    border-right: 4px solid #d6262f;
+    border-radius: 9px 0 0 9px;
+}
+
+.sun-meter-balken {
+    width: 0;
+    height: 100%;
+    border-radius: 9px 0 0 9px;
+    transition: width 0.6s ease;
+}
+
+.sun-meter-ziel {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    border-left: 2px solid #3d2400;
+}
+
+.sun-meter-ziel span {
+    position: absolute;
+    bottom: 100%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.sun-meter-skala {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0 12px;
+    font-size: 12px;
+    color: #555;
+}
+
+/* Vor der Berechnung versteckt, sunmaxing.js entfernt die Klasse */
 .sun-empfehlungen.versteckt {
     display: none;
 }

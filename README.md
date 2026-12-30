@@ -68,3 +68,5 @@ weathermaxing-repo/
     ├── rainmaxing.js   ← Regen und Wind am aktuellen Ort
     └── airmaxing.js    ← Luftqualität und Pollen
 ```
+## Funktionen
+Zu Beginn kann der User seine gewünschte Stadt auswählen und bestätigen. Auf der Hauptseite werden ihm erste Informationen wie UV-Index, Temperatur, Regen-/Windereignisse und Luftqualität angezeigt. Auf der Sunmaxing-Seite werden nach Aufenthaltszeitraum, Hauttyp und Kleidungswahl Empfehlungen bezüglich Sonnenstich/Hitzschlag, Vitamin-D-Gains und Aufenthaltsfenster ausgesprochen. Auf der Rainmaxing-Seite werden nach bevorzugtem Transportmittel und Gefäßgröße Empfehlungen bezüglich Outfit, Fortbewegung und Wassersammeln ausgesprochen. Zusätzlich zeigen zwei Diagramme die Wahrscheinlichkeit und Menge des Niederschlags im Tagesverlauf. Auf der Airmaxing-Seite werden nach Allergenen, Aktivität und Zeitraum Empfehlungen bezüglich Luftqualität, Pollenbelastung und dem besten Zeitfenster zum Lüften oder Rausgehen ausgesprochen.
